@@ -1,0 +1,1 @@
+The fictional Aurora field station uses a battery array to store solar power. Technicians inspect the battery voltage each morning. When power is scarce, the station prioritizes its communication beacon.

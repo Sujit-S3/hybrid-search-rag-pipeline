@@ -1,0 +1,1 @@
+The Aurora field station transmits a telemetry packet every ten minutes. Its communication beacon uses an antenna mounted on the northern observation tower. The packet contains air temperature and equipment status.
