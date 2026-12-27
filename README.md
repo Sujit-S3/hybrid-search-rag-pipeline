@@ -60,3 +60,9 @@ The CI matrix tests Python 3.11 and 3.12, including deterministic BM25/RRF math,
 - Try a bigger corpus and note the eval change
 
 Found a bug? Open an issue, I'll look into it.
+
+## Verified offline walkthrough
+
+This image is a formatted capture of actual local command output. At this revision, **12 tests pass**. A misspelled keyword yields zero BM25 score but retrieves evidence using sparse character-trigram TF-IDF cosine similarity. RRF combines rankings; the answer is extractive with exact citations. No dense semantic embeddings, reranker model, generative LLM, or hosted API was run or implemented in this core.
+
+![Actual typo retrieval result with sparse-vector scores and citation offsets](docs/media/typo-retrieval.jpg)
