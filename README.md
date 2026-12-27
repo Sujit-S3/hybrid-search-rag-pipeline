@@ -2,9 +2,9 @@
 
 # 🔎 Hybrid Search RAG Pipeline
 
-**BM25 + dense retrieval · RRF · reranking · cited answers · honest refusal — 24 tests passing, fully offline**
+**BM25 + sparse character-vector retrieval · RRF · exact citations · explicit abstention — 12 tests passing, fully offline**
 
-![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-111827?style=for-the-badge) ![BM25](https://img.shields.io/badge/BM25-111827?style=for-the-badge) ![FastAPI-ready](https://img.shields.io/badge/FastAPI-ready-111827?style=for-the-badge) ![24 tests](https://img.shields.io/badge/24%20tests-111827?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-111827?style=for-the-badge) ![BM25](https://img.shields.io/badge/BM25-111827?style=for-the-badge) ![Sparse TF-IDF](https://img.shields.io/badge/Sparse%20TF--IDF-111827?style=for-the-badge) ![12 tests](https://img.shields.io/badge/12%20tests-111827?style=for-the-badge)
 
 </div>
 
@@ -56,7 +56,7 @@ The CI matrix tests Python 3.11 and 3.12, including deterministic BM25/RRF math,
 
 ## Notes for myself
 
-- Add a small demo GIF here
+- Explore optional dense embeddings, reranking and a hosted API as future work
 - Try a bigger corpus and note the eval change
 
 Found a bug? Open an issue, I'll look into it.
