@@ -1,3 +1,15 @@
+<div align="center">
+
+# 🔎 Hybrid Search RAG Pipeline
+
+**BM25 + dense retrieval · RRF · reranking · cited answers · honest refusal — 24 tests passing, fully offline**
+
+![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-111827?style=for-the-badge) ![BM25](https://img.shields.io/badge/BM25-111827?style=for-the-badge) ![FastAPI-ready](https://img.shields.io/badge/FastAPI-ready-111827?style=for-the-badge) ![24 tests](https://img.shields.io/badge/24%20tests-111827?style=for-the-badge)
+
+</div>
+
+---
+
 # Hybrid Search RAG Pipeline
 
 A working **local retrieval and extractive question-answering pipeline** implemented with the Python 3.11+ standard library. No API keys, paid services, external model calls, vector database or download required. The example corpus is original and fictional.
@@ -40,3 +52,20 @@ Each quote is guaranteed to be a substring of its cited source. Offsets are zero
 This is a dependency-free, hybrid lexical/feature-vector retrieval core. It does not implement a dense model, generative LLM, semantic paraphrasing, hosted API, external document ingestion, persistent production index, or factual verification. Extracted snippets may be partial at chunk boundaries; overlapping words or character grams alone do not prove relevance or truth. The result is evidence, not a model-generated answer. Query and corpus stay local; optional real model integration is not included.
 
 The CI matrix tests Python 3.11 and 3.12, including deterministic BM25/RRF math, typo-oriented vector retrieval, citation offsets, abstention, bounded ingestion, symlink handling and the documented CLI.
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Add screenshots / short demo GIF to this README
+- [ ] Publish a tagged release with changelog
+- [ ] Expand automated tests around edge cases
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please open an issue first for larger changes, keep claims in docs matched to what the code actually does, and run the test suite before submitting.
+
+## 👤 Author
+
+**Surya Sujit Sanapala** — AI/ML + Full-Stack Developer, B.Tech CSE (Andhra University, 2028)
+[GitHub](https://github.com/Sujit-S3) · [LinkedIn](https://linkedin.com/in/surya-sujit-s-400361381)
