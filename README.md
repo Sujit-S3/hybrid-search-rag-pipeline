@@ -53,19 +53,10 @@ This is a dependency-free, hybrid lexical/feature-vector retrieval core. It does
 
 The CI matrix tests Python 3.11 and 3.12, including deterministic BM25/RRF math, typo-oriented vector retrieval, citation offsets, abstention, bounded ingestion, symlink handling and the documented CLI.
 
----
 
-## 🗺️ Roadmap
+## Notes for myself
 
-- [ ] Add screenshots / short demo GIF to this README
-- [ ] Publish a tagged release with changelog
-- [ ] Expand automated tests around edge cases
+- Add a small demo GIF here
+- Try a bigger corpus and note the eval change
 
-## 🤝 Contributing
-
-Issues and pull requests are welcome. Please open an issue first for larger changes, keep claims in docs matched to what the code actually does, and run the test suite before submitting.
-
-## 👤 Author
-
-**Surya Sujit Sanapala** — AI/ML + Full-Stack Developer, B.Tech CSE (Andhra University, 2028)
-[GitHub](https://github.com/Sujit-S3) · [LinkedIn](https://linkedin.com/in/surya-sujit-s-400361381)
+Found a bug? Open an issue, I'll look into it.
