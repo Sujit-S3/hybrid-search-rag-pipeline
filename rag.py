@@ -75,8 +75,12 @@ def load_corpus(directory: Path) -> dict[str, str]:
     return documents
 
 
+def _is_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def chunk_documents(documents: Mapping[str, str], size: int = 700, overlap: int = 100) -> list[Chunk]:
-    if not 100 <= size <= 2000 or not 0 <= overlap < size // 2:
+    if not _is_int(size) or not _is_int(overlap) or not 100 <= size <= 2000 or not 0 <= overlap < size // 2:
         raise ValueError("chunk size must be 100–2000; overlap less than half")
     if len(documents) > MAX_DOCUMENTS:
         raise ValueError("corpus document limit exceeded")
@@ -164,7 +168,7 @@ class HybridIndex:
                       key=lambda i: (-scores[i], self.chunks[i].source, self.chunks[i].start))
 
     def search(self, query: str, top_k: int = 5, rrf_k: int = 60) -> list[dict]:
-        if not 1 <= top_k <= 20 or not 1 <= rrf_k <= 1000:
+        if not _is_int(top_k) or not _is_int(rrf_k) or not 1 <= top_k <= 20 or not 1 <= rrf_k <= 1000:
             raise ValueError("top_k must be 1–20; rrf_k 1–1000")
         word_query, vector_query = self._query(query)
         lexical = [self.bm25(word_query, i) for i in range(len(self.chunks))]
@@ -184,7 +188,7 @@ class HybridIndex:
                  "rrf": fused[i]} for i in best]
 
     def answer(self, query: str, top_k: int = 5, max_quotes: int = 3) -> dict:
-        if not 1 <= max_quotes <= 5:
+        if not _is_int(max_quotes) or not 1 <= max_quotes <= 5:
             raise ValueError("max_quotes must be 1–5")
         words, vector = self._query(query)
         retrieved = self.search(query, top_k)

@@ -69,6 +69,20 @@ class HybridRetrievalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             chunk_documents({"x": "a"}, size=100, overlap=50)
 
+    def test_rejects_non_integer_limits(self):
+        # Floats/bools used to slip past range checks and fail later
+        # (or silently act as 1), instead of raising a clear ValueError.
+        for call in (
+            lambda: self.index.search("battery", top_k=5.0),
+            lambda: self.index.search("battery", top_k=True),
+            lambda: self.index.search("battery", rrf_k=60.0),
+            lambda: self.index.answer("battery", max_quotes=2.0),
+            lambda: chunk_documents({"x": "hello"}, size=700.0),
+            lambda: chunk_documents({"x": "hello"}, overlap=False),
+        ):
+            with self.assertRaises(ValueError):
+                call()
+
     def test_multi_chunk_offsets(self):
         text = ("Alpha beta gamma. Delta epsilon. " * 70).strip()
         chunks = chunk_documents({"long": text}, size=100, overlap=20)

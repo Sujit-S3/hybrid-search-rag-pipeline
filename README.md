@@ -2,9 +2,9 @@
 
 # 🔎 Hybrid Search RAG Pipeline
 
-**BM25 + sparse character-vector retrieval · RRF · exact citations · explicit abstention — 12 tests passing, fully offline**
+**BM25 + sparse character-vector retrieval · RRF · exact citations · explicit abstention — 13 tests passing, fully offline**
 
-![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-111827?style=for-the-badge) ![BM25](https://img.shields.io/badge/BM25-111827?style=for-the-badge) ![Sparse TF-IDF](https://img.shields.io/badge/Sparse%20TF--IDF-111827?style=for-the-badge) ![12 tests](https://img.shields.io/badge/12%20tests-111827?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-111827?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-111827?style=for-the-badge) ![BM25](https://img.shields.io/badge/BM25-111827?style=for-the-badge) ![Sparse TF-IDF](https://img.shields.io/badge/Sparse%20TF--IDF-111827?style=for-the-badge) ![13 tests](https://img.shields.io/badge/13%20tests-111827?style=for-the-badge)
 
 </div>
 
@@ -63,6 +63,6 @@ Found a bug? Open an issue, I'll look into it.
 
 ## Verified offline walkthrough
 
-This image is a formatted capture of actual local command output. At this revision, **12 tests pass**. A misspelled keyword yields zero BM25 score but retrieves evidence using sparse character-trigram TF-IDF cosine similarity. RRF combines rankings; the answer is extractive with exact citations. No dense semantic embeddings, reranker model, generative LLM, or hosted API was run or implemented in this core.
+This image is a formatted capture of actual local command output. The capture below was taken when **12 tests passed**; the suite now has **13 tests**. A misspelled keyword yields zero BM25 score but retrieves evidence using sparse character-trigram TF-IDF cosine similarity. RRF combines rankings; the answer is extractive with exact citations. No dense semantic embeddings, reranker model, generative LLM, or hosted API was run or implemented in this core.
 
 ![Actual typo retrieval result with sparse-vector scores and citation offsets](docs/media/typo-retrieval.jpg)
